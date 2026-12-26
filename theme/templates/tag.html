@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}#{{ title }} · {{ config.title }}{% endblock %}
+{% block main %}
+<h1>#{{ title }}</h1>
+<ol class="rows">
+{% for post in posts %}{{ m::row(post=post, root=root) }}
+{% endfor %}</ol>
+{% endblock %}

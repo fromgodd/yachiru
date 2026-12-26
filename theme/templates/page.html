@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block meta %}<meta name="description" content="{{ page.description }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:type" content="{% if page.kind == "page" %}website{% else %}article{% endif %}">
+{% if page.date_iso %}<meta property="article:published_time" content="{{ page.date_iso }}">
+{% endif -%}
+{% if page.image %}<meta property="og:image" content="{{ page.image }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif -%}
+{% endblock %}
+{% block main %}
+<article class="page {{ page.kind }}{% if page.draft %} draft{% endif %}">
+{% if page.has_title %}<h1>{{ page.title }}</h1>{% else %}<h1 class="sr">{{ page.title }}</h1>{% endif %}
+<div class="side">
+{% if page.kind != "page" %}<p class="when">{{ m::date(post=page) }}{% if page.updated %}<br>updated {{ page.updated }}{% endif %}{% if page.kind == "article" %}<br>{{ page.minutes }} min{% endif %}</p>{% endif %}
+{% if toc | length > 2 %}<nav class="toc" aria-label="On this page"><ol>
+{% for h in toc %}<li class="l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
+{% endfor %}</ol></nav>{% endif %}
+</div>
+<div class="prose">
+{{ content | safe }}
+{% if page.tags %}<p class="tags">{{ m::tags(post=page, root=root) }}</p>{% endif %}
+</div>
+</article>
+{% if newer or older %}<nav class="next" aria-label="More articles">
+{% if older %}<a rel="prev" href="{{ root }}{{ older.url }}"><small>Older</small> {{ older.title }}</a>{% endif %}
+{% if newer %}<a rel="next" href="{{ root }}{{ newer.url }}"><small>Newer</small> {{ newer.title }}</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

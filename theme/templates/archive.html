@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<h1>Archive</h1>
+{% if tags %}<p class="tags all">{% for tag in tags %}<a class="tag" href="{{ root }}{{ tag.url }}">#{{ tag.name }}<sup>{{ tag.count }}</sup></a> {% endfor %}</p>{% endif %}
+{% set_global year = "none" %}{% for post in posts %}{% if post.year != year %}{% if not loop.first %}</ol>
+</section>{% endif %}
+<section class="year"><h2>{% if post.year %}{{ post.year }}{% else %}Undated{% endif %}</h2>
+<ol class="rows">{% set_global year = post.year %}{% endif %}
+{{ m::row(post=post, root=root) }}{% if loop.last %}
+</ol>
+</section>{% endif %}{% else %}<p>Nothing here yet.</p>{% endfor %}
+{% endblock %}

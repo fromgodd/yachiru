@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ config.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }} · {{ config.title }}{% endblock %}</title>
+{% block meta %}<meta name="description" content="{{ config.description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ config.description }}">
+{% endblock -%}
+<meta name="generator" content="{{ generator }}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+{% if config.base_url %}<link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">
+{% endif -%}
+{% if has_feed %}<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ root }}feed.xml">
+{% endif -%}
+<link rel="stylesheet" href="{{ root }}static/style.css">
+<style>:root{--accent:{{ config.accent }}}</style>
+{% if has_custom_css %}<link rel="stylesheet" href="{{ root }}static/custom.css">
+{% endif -%}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="home" href="{{ root }}index.html">{{ config.title }}</a>
+<nav aria-label="Main">
+{% for item in nav %}<a href="{{ item.href }}">{{ item.label }}</a>
+{% endfor %}</nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="bottom">
+<p>{{ config.author | default(value="") }}</p>
+<p>{% if has_feed %}<a href="{{ root }}feed.xml">Feed</a> {% endif %}<a href="https://github.com/fromgodd/yachiru">Made with Yachiru</a></p>
+</footer>
+</body>
+</html>
