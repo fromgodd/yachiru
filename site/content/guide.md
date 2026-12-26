@@ -97,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo install --git https://github.com/fromgodd/yachiru
       - run: yachiru build
       - uses: actions/upload-pages-artifact@v3

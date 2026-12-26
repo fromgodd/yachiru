@@ -111,6 +111,7 @@ fn push_tags(text: &mut String, tags: &[String]) {
 
 /// Move a page to `.yachiru/trash/` so a slip can be undone.
 pub fn remove(root: &Path, name: &str) -> Result<(String, PathBuf)> {
+    let name = name.replace(std::path::MAIN_SEPARATOR, "/");
     let wanted = name.trim_start_matches("./").trim_start_matches('/');
     // Drafts count too, hence `true`.
     let site = site::build(root, true)?;

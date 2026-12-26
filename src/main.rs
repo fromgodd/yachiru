@@ -127,7 +127,8 @@ fn run(cli: Cli) -> Result<bool> {
         return Ok(true);
     }
     let root = config::find_root(&cli.dir)?;
-    let show = |path: PathBuf| path.strip_prefix(&root).unwrap_or(&path).display().to_string();
+    // Forward slashes everywhere, so output can be pasted into links and back into commands.
+    let show = |path: PathBuf| path.strip_prefix(&root).unwrap_or(&path).display().to_string().replace(std::path::MAIN_SEPARATOR, "/");
 
     match cli.command {
         Command::Init { .. } => unreachable!("handled above"),
