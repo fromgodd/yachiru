@@ -1,0 +1,11 @@
+title = "Yachiru"
+description = "A small static site generator for people who mostly write."
+base_url = "https://fromgodd.github.io/yachiru"
+author = "fromgodd"
+llms_txt = true
+nav = [
+  { label = "Guide", url = "/guide.md" },
+  { label = "With AI", url = "/ai.md" },
+  { label = "Archive", url = "/archive.html" },
+  { label = "GitHub", url = "https://github.com/fromgodd/yachiru" },
+]

@@ -1,0 +1,18 @@
+title = "My site"
+description = ""
+
+# Your public address. The feed and sitemap need it.
+# base_url = "https://example.com"
+
+# author = "Your name"
+# language = "en"
+# accent = "#ff6a2b"
+# style = "yachiru"      # or "classic"
+# home_limit = 20
+# llms_txt = false       # also publish llms.txt and Markdown copies of every page
+
+# Without this, the menu lists your pages plus the archive.
+# nav = [
+#   { label = "About", url = "/about.md" },
+#   { label = "GitHub", url = "https://github.com/you" },
+# ]

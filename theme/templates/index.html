@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ config.title }}{% endblock %}
+{% block main %}
+<h1 class="headline" style="--longest:{{ headline_longest }}"><span class="sr">{{ config.title }}</span>
+<span aria-hidden="true">{% for word in headline %}<span class="word">{% for letter in word %}<b>{{ letter }}</b>{% endfor %}</span> {% endfor %}</span></h1>
+{% if config.description or content %}<div class="intro">
+{% if config.description %}<p class="tagline">{{ config.description }}</p>{% endif %}
+{% if content %}<div class="prose">{{ content | safe }}</div>{% endif %}
+</div>{% endif %}
+<div class="stream">
+{% for post in stream %}<article class="{{ post.kind }}{% if post.draft %} draft{% endif %}">
+<p class="when">{% if post.kind == "note" %}<a href="{{ root }}{{ post.url }}" aria-label="Link to this note">{{ m::date(post=post) }}</a>{% else %}{{ m::date(post=post) }}{% endif %}</p>
+<div>
+{% if post.kind == "article" %}<h2><a href="{{ root }}{{ post.url }}">{{ post.title }}</a></h2>
+{% if post.description %}<p>{{ post.description }}</p>{% endif %}
+{% else %}{% if post.has_title %}<h2><a href="{{ root }}{{ post.url }}">{{ post.title }}</a></h2>{% endif %}
+<div class="prose">{{ post.html | safe }}</div>
+{% endif %}{% if post.tags %}<p class="tags">{{ m::tags(post=post, root=root) }}</p>{% endif %}
+</div>
+</article>
+{% endfor %}</div>
+{% if more %}<p class="more"><a href="{{ root }}archive.html">Everything else is in the archive</a></p>{% endif %}
+{% endblock %}

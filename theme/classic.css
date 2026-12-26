@@ -1,0 +1,97 @@
+/* The 2023 look, back again: system type, blue links and one rounded card.
+   In the original the card was written for `body > #content`, an element the templates never
+   had, so it never appeared. Here it does, and it follows the system's dark mode. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfdfd, #0d1117);
+  --card: light-dark(#fff, #11161d);
+  --panel: light-dark(#f6f8fa, #1a2029);
+  --text: light-dark(#24292e, #d5dbe1);
+  --strong: light-dark(#111, #f0f3f6);
+  --quiet: light-dark(#6a737d, #929ba5);
+  --line: light-dark(#e1e4e8, #2c333c);
+  --link: light-dark(#0366d6, #6cb0ff);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0; padding: 30px;
+  background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.top, main, .bottom { max-width: 900px; margin: 0 auto; }
+main { padding: 10px 40px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--card); }
+
+.top, .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 0 4px 16px; }
+.top .home { font-weight: 600; color: var(--strong); }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.bottom { padding-top: 16px; font-size: 14px; color: var(--quiet); }
+.bottom p { margin: 0; }
+.bottom a { margin-left: 12px; }
+
+h1, h2, h3 { padding-bottom: .3em; border-bottom: 1px solid var(--line); color: var(--strong); line-height: 1.25; }
+.headline b { font-weight: inherit; }
+.stream h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 20px; }
+.stream article { margin: 28px 0; }
+.stream p { margin: 0 0 6px; }
+.when, .rows time { font-size: 14px; color: var(--quiet); }
+.when a { color: inherit; }
+.draft .when::after { content: " (draft)"; }
+.tag { margin-right: 8px; font-size: 14px; }
+.tagline { font-size: 18px; color: var(--quiet); }
+.rows { list-style: none; padding: 0; }
+.rows li { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 6px 0; }
+.toc { margin: 16px 0; padding: 12px 16px; background: var(--panel); border-radius: 3px; font-size: 14px; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc .l3 { margin-left: 16px; }
+.next { display: flex; justify-content: space-between; gap: 24px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+.next [rel="next"] { margin-left: auto; text-align: right; }
+.next small { display: block; color: var(--quiet); }
+.anchor { opacity: 0; color: var(--quiet); }
+:is(h1, h2, h3, h4):hover > .anchor, .anchor:focus-visible { opacity: 1; }
+
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+figure { margin: 24px 0; }
+figcaption { font-size: 14px; color: var(--quiet); }
+hr { height: 1px; margin: 1em 0; border: 0; background: var(--line); }
+li + li { margin-top: .25em; }
+blockquote { margin: 0 0 16px 30px; padding-left: 15px; border-left: 4px solid var(--line); color: var(--quiet); }
+
+pre, code { font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+code { padding: .2em .4em; background: var(--panel); border-radius: 3px; font-size: 85%; }
+pre { padding: 16px; overflow: auto; background: var(--panel); border-radius: 3px; line-height: 1.45; }
+pre > code { padding: 0; background: none; }
+
+.table { margin-bottom: 16px; overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 13px; border: 1px solid var(--line); }
+tr:nth-child(2n) { background: var(--panel); }
+
+.markdown-alert { margin: 16px 0; padding: 8px 16px; border-left: 4px solid var(--link); background: var(--panel); }
+.markdown-alert-title { margin: 0 0 4px; font-weight: 600; }
+.footnotes { margin-top: 32px; font-size: 14px; color: var(--quiet); }
+math[display="block"] { margin: 16px 0; overflow-x: auto; overflow-y: hidden; }
+
+.hl-comment { color: var(--quiet); }
+.hl-string { color: light-dark(#032f62, #a5d6ff); }
+.hl-keyword, .hl-storage { color: light-dark(#c22f3d, #ff7b72); }
+.hl-constant { color: light-dark(#005cc5, #79c0ff); }
+.hl-entity.hl-name { color: light-dark(#6f42c1, #d2a8ff); }
+
+@media (max-width: 600px) {
+  body { padding: 5px; }
+  main { padding: 0 20px 20px; }
+  .top { padding-top: 10px; }
+}
