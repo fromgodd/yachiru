@@ -4,12 +4,33 @@
 
 A small static site generator for people who mostly write. Put Markdown in a folder, run one command, and get articles, short notes, an archive, tags and a feed as plain HTML with no JavaScript.
 
-## Quick start
+## Install
 
-You need [Rust](https://rustup.rs) 1.96 or newer.
+On Linux:
+
+```sh
+mkdir -p ~/.local/bin
+curl -fsSL "https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-linux-$(uname -m | sed s/aarch64/arm64/).tar.gz" | tar -xzof - -C ~/.local/bin yachiru
+```
+
+On a Mac:
+
+```sh
+sudo mkdir -p /usr/local/bin
+curl -fsSL https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-macos.tar.gz | sudo tar -xzof - -C /usr/local/bin yachiru
+```
+
+On Windows, download [yachiru-windows-x86_64.zip](https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-windows-x86_64.zip) and put `yachiru.exe` in a folder on your `PATH`. The program is not code-signed, so Windows may warn before the first run.
+
+With [Rust](https://rustup.rs) 1.96 or newer, on any system:
 
 ```sh
 cargo install --git https://github.com/fromgodd/yachiru
+```
+
+## Quick start
+
+```sh
 yachiru init my-site
 cd my-site
 yachiru serve --open
@@ -23,7 +44,7 @@ yachiru new "My first article"
 yachiru build
 ```
 
-Without Rust, use Docker:
+Or run it with Docker:
 
 ```sh
 docker build -t yachiru https://github.com/fromgodd/yachiru.git

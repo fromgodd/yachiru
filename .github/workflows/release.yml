@@ -1,0 +1,85 @@
+# Pushing a tag such as v0.2.0 builds the downloads and publishes the release.
+# Starting it by hand only builds, so the workflow can be tried without a release.
+name: Release
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, name: linux-x86_64, targets: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, name: linux-arm64, targets: aarch64-unknown-linux-musl }
+          - { os: macos-latest, name: macos, targets: aarch64-apple-darwin x86_64-apple-darwin }
+          - { os: windows-latest, name: windows-x86_64, targets: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGETS: ${{ matrix.targets }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tag matches Cargo.toml
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: rustup update stable && rustup default stable && rustup target add $TARGETS
+      - run: cargo test --locked
+      - name: Build
+        env:
+          # Windows: no separate Visual C++ runtime needed. Linux musl is static already.
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-C target-feature=+crt-static' || '' }}
+        run: for target in $TARGETS; do cargo build --release --locked --target "$target"; done
+      - name: Package
+        run: |
+          mkdir package
+          cp LICENSE package/
+          case "$NAME" in
+            windows-*)
+              cp "target/$TARGETS/release/yachiru.exe" package/
+              (cd package && 7z a "../yachiru-$NAME.zip" yachiru.exe LICENSE) ;;
+            macos)
+              # One file that runs on both Apple silicon and Intel.
+              lipo -create -output package/yachiru target/*/release/yachiru
+              codesign --verify package/yachiru
+              tar -czf "yachiru-$NAME.tar.gz" -C package yachiru LICENSE ;;
+            *)
+              cp "target/$TARGETS/release/yachiru" package/
+              tar -czf "yachiru-$NAME.tar.gz" -C package yachiru LICENSE ;;
+          esac
+      - name: Try the packaged program
+        run: |
+          package/yachiru --version
+          package/yachiru init trial
+          package/yachiru -C trial build
+          test -s trial/dist/index.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: yachiru-${{ matrix.name }}
+          path: yachiru-${{ matrix.name }}.*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: downloads
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd downloads && sha256sum yachiru-* > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" downloads/* --verify-tag \
+            --title "Yachiru ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md

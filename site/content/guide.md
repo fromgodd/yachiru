@@ -5,7 +5,23 @@ description: Install Yachiru, write, change the look and publish.
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.96 or newer.
+On Linux:
+
+```sh
+mkdir -p ~/.local/bin
+curl -fsSL "https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-linux-$(uname -m | sed s/aarch64/arm64/).tar.gz" | tar -xzof - -C ~/.local/bin yachiru
+```
+
+On a Mac:
+
+```sh
+sudo mkdir -p /usr/local/bin
+curl -fsSL https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-macos.tar.gz | sudo tar -xzof - -C /usr/local/bin yachiru
+```
+
+On Windows, download [yachiru-windows-x86_64.zip](https://github.com/fromgodd/yachiru/releases/latest/download/yachiru-windows-x86_64.zip) and put `yachiru.exe` in a folder on your `PATH`. The program is not code-signed, so Windows may warn before the first run.
+
+With [Rust](https://rustup.rs) 1.96 or newer, on any system:
 
 ```sh
 cargo install --git https://github.com/fromgodd/yachiru

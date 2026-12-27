@@ -30,3 +30,7 @@ A static site generator in Rust: one binary, no runtime dependencies, no JavaScr
 - `rule` names in diagnostics are public. Do not rename them.
 - Published addresses must not change between versions: `content/articles/a.md` is `/articles/a.html`.
 - Changing a command, config key or front matter key also means changing `site/content/guide.md` and `theme/scaffold/AGENTS.md`.
+
+## Releasing
+
+Set `version` in `Cargo.toml`, rewrite `.github/release-notes.md`, commit, then push a matching tag such as `v0.2.0`. `.github/workflows/release.yml` builds the downloads and publishes only if every system succeeds. The file names are used in the README and the guide, so keep them.
